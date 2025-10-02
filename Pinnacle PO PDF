@@ -1,0 +1,961 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+    <link name="roboto" type="font" subtype="opentype" src="https://9491304-sb1.app.netsuite.com/core/media/media.nl?id=11038&amp;c=9491304_SB1&amp;h=axGZh4Rj9bGqtaNgkFNkMduL0Vk4CgOp4rZorZMsS77N1mpt&amp;_xt=.ttf" src-bold="https://9491304-sb1.app.netsuite.com/core/media/media.nl?id=11039&amp;c=9491304_SB1&amp;h=tWHel4k0cq2IHQUuaLpod56Jo0Mk6vSODysRed8purCMHphb&amp;_xt=.ttf" bytes="2" />
+  <#if .locale == "zh_CN">
+		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
+	<#elseif .locale == "zh_TW">
+		<link name="NotoSansCJKtc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKtc_Regular}" src-bold="${nsfont.NotoSansCJKtc_Bold}" bytes="2" />
+	<#elseif .locale == "ja_JP">
+		<link name="NotoSansCJKjp" type="font" subtype="opentype" src="${nsfont.NotoSansCJKjp_Regular}" src-bold="${nsfont.NotoSansCJKjp_Bold}" bytes="2" />
+	<#elseif .locale == "ko_KR">
+		<link name="NotoSansCJKkr" type="font" subtype="opentype" src="${nsfont.NotoSansCJKkr_Regular}" src-bold="${nsfont.NotoSansCJKkr_Bold}" bytes="2" />
+	<#elseif .locale == "th_TH">
+		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+	</#if>
+    <macrolist>
+        <macro id="nlheader">
+            <table class="header" style="width: 100%;">
+                <tr>
+                    <td rowspan="3">
+                    <#if companyInformation.logoUrl?length != 0>
+                        <@filecabinet nstype="image" style="float: left; margin: 7px; height: 60%; width: 60%;" src="${companyInformation.logoUrl}" />
+                    </#if>
+                    </td>
+                    <td align="right"><span class="title"><#if record.custbody_bpc_cus_type_po?has_content>${record.custbody_bpc_cus_type_po}&nbsp;</#if>${record@title}</span> <span style="text-color=dark blue; font-size:12pt;"># ${record.tranid}</span></td>
+                </tr>
+            </table>
+             <table class="header" style="width: 100%;">             
+                <tr></tr>
+                <tr>
+                    <td aling="left" width="70%"><b>Primary:</b> ${record.custbody_bpc_cus_vendorpoc} // ${record.custbody_bpc_cus_vendorpoc.email} // ${record.custbody_bpc_cus_vendorpoc.mobilephone}</td>
+                    <td align="right"  width="30%"><b>Date Ordered:</b></td>
+                </tr>
+               <tr>
+                    <td aling="left" width="70%"></td>
+                    <td align="right" width="30%">${record.trandate}</td>
+               </tr>
+               <tr>
+                    <td aling="left"  width="70%">Invoices: 678.990.8176 / ap@pinnaclepromotions.com </td>
+               </tr>
+            </table>
+        </macro>
+        <macro id="nlfooter">
+          <hr class="solid"></hr>
+            <table style="width: 100%;">
+              <tr><td align="center" style="font-size:8px; text-align: center;"> Pinnacle Promotions / 4855 Peachtree Industrial Boulevard, Suite 235, Norcross, GA 30092 / 770.457.6226 / ASI# 295986</td></tr>
+                <tr> 
+                  <td align="center">Page: <pagenumber/> / <totalpages/></td></tr>
+            </table>
+        </macro>
+    </macrolist>
+    <style>
+		* {
+        font-family: roboto, sans-serif;
+		<#if .locale == "zh_CN">
+			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+		<#elseif .locale == "zh_TW">
+			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+		<#elseif .locale == "ja_JP">
+			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+		<#elseif .locale == "ko_KR">
+			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+		<#elseif .locale == "th_TH">
+			font-family: NotoSans, NotoSansThai, sans-serif;
+		<#else>
+			font-family: NotoSans, sans-serif;
+		</#if>
+		}
+		table {
+			font-size: 8pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #f5f5f5;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0;
+            font-size: 7.5pt;
+        }
+        table.footer td {
+            padding: 0;
+            font-size: 7.5pt;
+            text-align: center;
+            align-content: center;
+            align: center;
+        }
+        table.itemtable th {
+            padding-bottom: 5px;
+            padding-top: 5px;
+            background-color:#f5f5f5;
+        }
+        table.body td {
+            padding-top: 2px;
+        }
+        table.total {
+            page-break-inside: avoid;
+        }
+        tr.totalrow {
+            background-color: #f5f5f5;
+            line-height: 200%;
+        }
+        td.totalboxtop {
+            font-size: 8pt;
+            background-color: #f5f5f5;
+        }
+        td.addressheader {
+            font-size: 8pt;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+        td.address {
+            padding-top: 0;
+        }
+        td.totalboxmid {
+            font-size: 24pt;
+            padding-top: 20px;
+            background-color: #f5f5f5;
+        }
+        td.totalboxbot {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+        span.title {
+            font-size: 12pt;
+        }
+        span.number {
+            font-size: 12pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 120%;
+        }
+        hr.solid {
+            width: 100%;
+            color: #878787;
+            background-color: #878787;
+            height: 0.2px;
+        }
+    </style>
+</head>
+<body header="nlheader" header-height="12%" footer="nlfooter" footer-height="20pt" padding="0.2in 0.3in 0.5in 0.5in" size="Letter">
+    <hr class="solid"></hr>
+    <table class="body" style="width: 100%;">
+        <tr>
+            <th><b>Vendor Information:</b></th>
+            <th><b>Payment:</b></th>
+            <th><b>Account #:</b></th>
+        </tr>
+        <tr>
+            <td>${record.entity}<br></br>${record.entity.phone}</td>
+            <td>${record.terms}</td>
+            <td>${record.entity.accountnumber}</td>
+        </tr>
+    </table>
+      <hr class="solid"></hr>
+ 
+  <#if record.custbody_bpc_cus_ponote_po?has_content>
+    <table class="body" style="width: 100%;">
+        <tr>
+            <th style="align:center;font-size:16pt;"><b>IMPORTANT</b></th>
+        </tr>
+        <tr>
+            <td align="center">${record.custbody_bpc_cus_ponote_po}</td>
+        </tr>
+    </table>
+    </#if>
+ <#if record.custbody_bpc_cus_ponote_po?has_content><img src="https://9491304-sb1.app.netsuite.com/core/media/media.nl?id=11037&amp;c=9491304_SB1&amp;h=P_P_yZRrfLQ5QIpM0jNbztVS3p344uzRcpPJW7K4DLkBkQJw" style="position:relative; width:20px; height:20px; left:40px; top:-10px;"></img></#if>
+ <#if record.custbody_bpc_cus_ponote_po?has_content><img src="https://9491304-sb1.app.netsuite.com/core/media/media.nl?id=11037&amp;c=9491304_SB1&amp;h=P_P_yZRrfLQ5QIpM0jNbztVS3p344uzRcpPJW7K4DLkBkQJw" style="position:relative; width:20px; height:20px; top:-29px; left:620px;"></img></#if>
+ <h2 style="font-size:18px;">Products</h2>
+  <#if record.item?has_content>
+    <table class="itemtable" style="width: 100%;">
+<#-- Helper function to determine charge type -->
+<#function getChargeType desc>
+  <#if desc?lower_case?contains("setup") || desc?lower_case?contains("location")>
+    <#return "setup">
+  <#elseif desc?lower_case?contains("first run") || desc?lower_case?contains("run charge")>
+    <#return "run">
+  <#else>
+    <#return "other">
+  </#if>
+</#function>
+
+<#if record.custbody_bpc_kit_order == true || record.custbody_bpc_kit_order?string == "T" || record.custbody_bpc_kit_order?string == "true">
+    <thead>
+        <tr>
+            <td colspan="27" style="background-color: #e8f4ff; font-weight: bold; text-align: center; padding: 10px;">
+                NON-CHARGE ITEMS FROM SALES ORDER #${record.createdfrom.tranid}
+            </td>
+        </tr>
+        <tr>
+            <th colspan="3" align="center">QTY</th>
+            <th colspan="18">Description</th>
+            <th colspan="3" align="right">Unit Cost</th>
+            <th colspan="3" align="right">Subtotal</th>
+        </tr>
+    </thead>
+    
+    <#assign itemCount = record.custpage_so_item_count!"0">
+    <#if itemCount != "0" && itemCount != "">
+        <#list 0..<itemCount?number as i>
+            <#assign soItem = record["custpage_so_item_${i}"]!"">
+            <#assign soDesc = record["custpage_so_desc_${i}"]!"">
+            <#assign soQty = record["custpage_so_qty_${i}"]!"">
+            <#assign isChargeItem = record["custpage_so_charge_${i}"]!"F">
+            <#if soItem != "" && isChargeItem != "T">
+                <tr>
+                    <td colspan="3" line-height="100%" align="center">${soQty}</td>
+                    <td colspan="18">${soItem}<br/>${soDesc}</td>
+                    <td colspan="3" align="right">***</td>
+                    <td colspan="3" align="right">***</td>
+                </tr>
+            </#if>
+        </#list>
+    <#else>
+        <#list record.item as item>
+            <tr>
+                <td colspan="3" line-height="100%" align="center">${item.quantity}</td>
+                <td colspan="18">${item.description}</td>
+                <td colspan="3" align="right">${item.rate}</td>
+                <td colspan="3" align="right">${item.amount}</td>
+            </tr>
+        </#list>
+    </#if>
+
+<#elseif record.custbody_bpc_cus_fordecoration == true || record.custbody_bpc_cus_fordecoration?string == "T" || record.custbody_bpc_cus_fordecoration?string == "true">
+    <#assign itemCount = record.custpage_so_item_count!"0">
+    
+    <#if itemCount != "0" && itemCount != "">
+        <#assign clusterMap = {}>
+        <#list 0..<itemCount?number as i>
+            <#assign soItem = record["custpage_so_item_${i}"]!"">
+            <#assign soDesc = record["custpage_so_desc_${i}"]!"">
+            <#assign soQty = record["custpage_so_qty_${i}"]!"">
+            <#assign isChargeItem = record["custpage_so_charge_${i}"]!"F">
+            <#assign itemCluster = record["custpage_so_cluster_${i}"]!"0">
+            <#assign itemClusterStr = itemCluster?string>
+            <#assign mainItemRef = record["custpage_so_mainitem_${i}"]!"">
+            
+            <#if soItem != "">
+                <#if !clusterMap[itemClusterStr]??>
+                    <#assign clusterMap = clusterMap + {itemClusterStr: []}>
+                </#if>
+                
+                <#assign sortOrder = 99>
+                <#assign chargeType = "">
+                <#if isChargeItem == "T">
+                    <#assign chargeType = getChargeType(soDesc)>
+                    <#if chargeType == "setup">
+                        <#assign sortOrder = 1>
+                    <#elseif chargeType == "run">
+                        <#assign sortOrder = 2>
+                    <#else>
+                        <#assign sortOrder = 3>
+                    </#if>
+                <#else>
+                    <#assign sortOrder = 0>
+                </#if>
+                
+                <#assign itemData = {
+                    "index": i,
+                    "item": soItem,
+                    "desc": soDesc,
+                    "qty": soQty,
+                    "isCharge": isChargeItem,
+                    "mainItemRef": mainItemRef,
+                    "sortOrder": sortOrder,
+                    "chargeType": chargeType
+                }>
+                <#assign clusterMap = clusterMap + {itemClusterStr: clusterMap[itemClusterStr] + [itemData]}>
+            </#if>
+        </#list>
+        
+        <thead>
+        <tr>
+            <th colspan="2" align="center">QTY</th>
+            <th colspan="6">Item Name</th>
+            <th colspan="10">Description</th>
+            <th colspan="4" align="right">Unit Cost</th>
+            <th colspan="5" align="right">Subtotal</th>
+        </tr>
+        </thead>
+        
+        <#list clusterMap?keys?sort as clusterNum>
+            <#assign clusterItems = clusterMap[clusterNum]>
+            
+            <#assign sortedItems = []>
+            <#list clusterItems as item>
+                <#if item.sortOrder == 0>
+                    <#assign sortedItems = sortedItems + [item]>
+                </#if>
+            </#list>
+            <#list clusterItems as item>
+                <#if item.sortOrder == 1>
+                    <#assign sortedItems = sortedItems + [item]>
+                </#if>
+            </#list>
+            <#list clusterItems as item>
+                <#if item.sortOrder == 2>
+                    <#assign sortedItems = sortedItems + [item]>
+                </#if>
+            </#list>
+            <#list clusterItems as item>
+                <#if item.sortOrder gt 2>
+                    <#assign sortedItems = sortedItems + [item]>
+                </#if>
+            </#list>
+            
+            <#list sortedItems as item>
+                <#assign i = item.index>
+                <#assign itemRate = "">
+                <#assign itemAmount = "">
+                <#if item.isCharge == "T">
+                    <#list record.item as poLine>
+                        <#assign poLineCluster = poLine.custcol_extend_clusternum!"0">
+                        <#assign poLineDesc = poLine.description!"">
+                        <#if poLineCluster?string == clusterNum?string>
+                            <#if item.chargeType == "setup" && (poLineDesc?lower_case?contains("setup") || poLineDesc?lower_case?contains("location"))>
+                                <#assign itemRate = poLine.rate>
+                                <#assign itemAmount = poLine.amount>
+                                <#break>
+                            <#elseif item.chargeType == "run" && (poLineDesc?lower_case?contains("first run") || poLineDesc?lower_case?contains("run charge"))>
+                                <#assign itemRate = poLine.rate>
+                                <#assign itemAmount = poLine.amount>
+                                <#break>
+                            </#if>
+                        </#if>
+                    </#list>
+                </#if>
+                
+                <tr>
+                    <td colspan="2" line-height="100%" align="center">${item.qty}</td>
+                    <td colspan="6">
+                        <#if item.mainItemRef != "">
+                            <#if item.mainItemRef?contains(":")>
+                                ${item.mainItemRef?substring(0, item.mainItemRef?index_of(":"))?trim}
+                            <#else>
+                                ${item.mainItemRef}
+                            </#if>
+                        <#else>
+                            <#if item.item?contains(":")>
+                                ${item.item?substring(0, item.item?index_of(":"))?trim}
+                            <#else>
+                                ${item.item}
+                            </#if>
+                        </#if>
+                    </td>
+                    <td colspan="10">${item.desc}</td>
+                    <td colspan="4" align="right">
+                        <#if item.isCharge == "T" && itemRate?has_content>
+                            ${itemRate}
+                        </#if>
+                    </td>
+                    <td colspan="5" align="right">
+                        <#if item.isCharge == "T" && itemAmount?has_content>
+                            ${itemAmount}
+                        </#if>
+                    </td>
+                </tr>
+            </#list>
+        </#list>
+
+    <#else>
+        <#assign poClusterMap = {}>
+        <#list record.item as item>
+            <#assign itemCluster = item.custcol_extend_clusternum!"0">
+            <#assign itemClusterStr = itemCluster?string>
+            <#if !poClusterMap[itemClusterStr]??>
+                <#assign poClusterMap = poClusterMap + {itemClusterStr: []}>
+            </#if>
+            
+            <#assign sortOrder = 99>
+            <#assign chargeType = getChargeType(item.description!"")>
+            <#if chargeType == "setup">
+                <#assign sortOrder = 1>
+            <#elseif chargeType == "run">
+                <#assign sortOrder = 2>
+            <#elseif item.vendorname?has_content>
+                <#assign sortOrder = 0>
+            <#else>
+                <#assign sortOrder = 3>
+            </#if>
+            
+            <#assign poClusterMap = poClusterMap + {itemClusterStr: poClusterMap[itemClusterStr] + [{
+                "item": item,
+                "sortOrder": sortOrder,
+                "chargeType": chargeType
+            }]}>
+        </#list>
+        
+        <thead>
+        <tr>
+            <th colspan="2" align="center">QTY</th>
+            <th colspan="6">Item Name</th>
+            <th colspan="10">Description</th>
+            <th colspan="4" align="right">Unit Cost</th>
+            <th colspan="5" align="right">Subtotal</th>
+        </tr>
+        </thead>
+        
+        <#list poClusterMap?keys?sort as clusterNum>
+            <#assign clusterPOItems = poClusterMap[clusterNum]>
+            
+            <#assign sortedPOItems = []>
+            <#list 0..3 as sortIdx>
+                <#list clusterPOItems as poItem>
+                    <#if poItem.sortOrder == sortIdx>
+                        <#assign sortedPOItems = sortedPOItems + [poItem]>
+                    </#if>
+                </#list>
+            </#list>
+            
+            <#assign clusterMainItem = "">
+            <#list sortedPOItems as poItem>
+                <#if poItem.item.vendorname?has_content>
+                    <#assign clusterMainItem = poItem.item.vendorname>
+                    <#break>
+                </#if>
+            </#list>
+            
+            <#list sortedPOItems as poItem>
+                <#assign item = poItem.item>
+                <tr>
+                    <td colspan="2" line-height="100%" align="center">${item.quantity}</td>
+                    <td colspan="6">
+                        <#if clusterMainItem != "">
+                            <#if clusterMainItem?contains(":")>
+                                ${clusterMainItem?substring(0, clusterMainItem?index_of(":"))?trim}
+                            <#else>
+                                ${clusterMainItem}
+                            </#if>
+                        <#elseif item.vendorname?has_content>
+                            <#if item.vendorname?contains(":")>
+                                ${item.vendorname?substring(0, item.vendorname?index_of(":"))?trim}
+                            <#else>
+                                ${item.vendorname}
+                            </#if>
+                        <#else>
+                            <#if item.description?contains("[") && item.description?contains("]")>
+                                <#assign startPos = item.description?index_of("[")>
+                                <#assign endPos = item.description?index_of("]")>
+                                <#if startPos != -1 && endPos != -1 && endPos > startPos>
+                                    ${item.description?substring(startPos+1, endPos)}
+                                <#else>
+                                    Setup/Imprint Item
+                                </#if>
+                            <#else>
+                                Setup/Imprint Item
+                            </#if>
+                        </#if>
+                    </td>
+                    <td colspan="10">
+                        <#if item.vendorname?has_content>
+                            [${item.vendorname}] ${item.description}
+                        <#else>
+                            ${item.description}
+                        </#if>
+                    </td>
+                    <td colspan="4" align="right">
+                        <#if poItem.sortOrder gt 0>
+                            ${item.rate}
+                        </#if>
+                    </td>
+                    <td colspan="5" align="right">
+                        <#if poItem.sortOrder gt 0>
+                            ${item.amount}
+                        </#if>
+                    </td>
+                </tr>
+            </#list>
+        </#list>
+    </#if>
+
+<#elseif record.custbody_bpc_cus_for_blanks == true || record.custbody_bpc_cus_for_blanks?string == "T" || record.custbody_bpc_cus_for_blanks?string == "true">
+    <#list record.item as item>
+        <#if item_index==0>
+            <thead>
+            <tr>
+                <th colspan="3" align="center">QTY</th>
+                <th colspan="18">Description</th>
+                <th colspan="3" align="right">Unit Cost</th>
+                <th colspan="3" align="right">Subtotal</th>
+            </tr>
+            </thead>
+        </#if>
+        <tr>
+            <td colspan="3" line-height="100%" align="center">${item.quantity}</td>
+            <td colspan="18">
+                <#if item.vendorname?has_content>
+                    [${item.vendorname}] ${item.description}
+                <#else>
+                    ${item.description}
+                </#if>
+            </td>
+            <td colspan="3" align="right">${item.rate}</td>
+            <td colspan="3" align="right">${item.amount}</td>
+        </tr>
+    </#list>
+
+<#else>
+    <#list record.item as item>
+        <#if item_index==0>
+            <thead>
+            <tr>
+                <th colspan="3" align="center">QTY</th>
+                <th colspan="18">Description</th>
+                <th colspan="3" align="right">Unit Cost</th>
+                <th colspan="3" align="right">Subtotal</th>
+            </tr>
+            </thead>
+        </#if>
+        <tr>
+            <td colspan="3" line-height="100%" align="center">${item.quantity}</td>
+            <td colspan="18">
+                <#if item.vendorname?has_content>
+                    [${item.vendorname}] ${item.description}
+                <#else>
+                    ${item.description}
+                </#if>
+            </td>
+            <td colspan="3" align="right">${item.rate}</td>
+            <td colspan="3" align="right">${item.amount}</td>
+        </tr>
+    </#list>
+</#if>
+    </table>
+    </#if>
+    <#if record.expense?has_content>
+    <table class="itemtable" style="width: 100%;">
+        <#list record.expense as expense >
+            <#if expense_index==0>
+                <thead>
+                <tr>
+                    <th colspan="12">${expense.category@label}</th>
+                    <th colspan="10">${expense.account@label}</th>
+                    <th align="right" colspan="4">${expense.amount@label}</th>
+                </tr>
+                </thead>
+            </#if>
+            <tr>
+                <td colspan="12">${expense.category}</td>
+                <td colspan="10"><span class="itemname">${expense.account}</span></td>
+                <td align="right" colspan="4">${expense.amount}</td>
+            </tr>
+        </#list>
+    </table>
+    </#if>
+    <hr />
+    <table style="width: 100%; align: center">
+        <tr>
+            <td align="left" colspan="4"><b>Product Notes: </b></td>
+            <td align="left" colspan="12">Notes Supplier Only (field to be populated)***</td>
+            <td align="right" colspan="4"><b>Subtotal:</b></td>
+            <td align="right" colspan="4">${record.total}</td>
+        </tr>
+        <tr>
+            <td align="left" colspan="4"></td>
+            <td align="center" colspan="12"></td>
+            <td align="right" colspan="4"><b>Tax:</b></td>
+            <td align="right" colspan="4">$0***</td>
+        </tr>
+        <tr>
+            <td align="left" colspan="4"></td>
+            <td align="center" colspan="12"></td>
+            <td align="right" colspan="4"><b>Total:</b></td>
+            <td align="right" colspan="4">${record.total}</td>
+        </tr>
+    </table>
+    
+ <h2 style="font-size:18px;">Shipping</h2>
+  <table class="body" style="width: 100%;">
+        <tr><td style="align:left;"><b> *Please send emails containing only tracking information to tracking@pinnaclepromotions.com - this is an unmonitored inbox.</b></td></tr>
+        <tr><td style="align:left;"><b> <u>*Attention Shipping</u> If free freight does not apply, you must ship on our account and include PO # in Billing info!</b></td></tr>
+  </table>
+
+<#if record.item?has_content>
+    <table style="width: 75%; text-align:left; font-size:7.5pt;">
+        <#assign itemCount = record.custpage_so_item_count!"0">
+        
+        <#if itemCount != "0" && itemCount != "">
+            <#list 0..<itemCount?number as i>
+                <#assign soItem = record["custpage_so_item_${i}"]!"">
+                <#assign soQty = record["custpage_so_qty_${i}"]!"">
+                <#assign isChargeItem = record["custpage_so_charge_${i}"]!"F">
+                <#assign mainItemRef = record["custpage_so_mainitem_${i}"]!"">
+                
+                <#if soItem != "" && isChargeItem != "T">
+                    <tr>
+                        <td colspan="3" line-height="100%" align="left"><b>${soQty}</b></td>
+                        <td colspan="18">
+                            <b>
+                                <#if mainItemRef != "">
+                                    [${mainItemRef}] ${soItem}
+                                <#else>
+                                    ${soItem}
+                                </#if>
+                            </b>
+                        </td>
+                    </tr>
+                </#if>
+            </#list>
+        <#else>
+            <#list record.item as item>
+                <tr>
+                    <td colspan="3" line-height="100%" align="left"><b>${item.quantity}</b></td>
+                    <td colspan="18">
+                        <b>
+                            <#if item.vendorname?has_content>
+                                [${item.vendorname}] ${item.description}
+                            <#else>
+                                ${item.description}
+                            </#if>
+                        </b>
+                    </td>
+                </tr>
+            </#list>
+        </#if>
+    </table>
+</#if>
+    <hr class="solid"></hr> 
+    
+<#if record.custbody_bpc_cus_fordecoration == true || record.custbody_bpc_kit_order == true>
+    <table class="body" style="width: 100%; align: left;">
+        <tr>
+            <th><b>Shipping To:</b></th>
+            <th><b>Ship Date:</b></th>
+            <th><b>Ship on Account #:</b></th>
+            <th><b>Firm Date:</b></th>
+        </tr>
+        <tr>
+            <td>${record.custbody_extend_v2cshipaddress}</td>
+            <td>${record.custbody_extend_v2cshipdate}</td>
+            <td>${record.custbody_extend_v2cshipacctnum}</td>
+            <td>TBD ***</td>
+        </tr>
+        <tr>
+            <th style="background-color:white;"></th>
+            <th><b>Ship Method:</b></th>
+            <th><b>Expected Delivery Date:</b></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td></td>
+            <td>${record.custbody_extend_v2cshipmethod}</td>
+            <td>${record.custbody_extend_v2cihd}</td>
+            <td></td>
+        </tr>
+    </table>
+<#else>
+    <table class="body" style="width: 100%; align: left;">
+        <tr>
+            <th><b>Shipping To:</b></th>
+            <th><b>Ship Date:</b></th>
+            <th><b>Ship on Account #:</b></th>
+            <th><b>Firm Date:</b></th>
+        </tr>
+        <tr>
+            <td>${record.custbody_extend_v2vshipaddress}</td>
+            <td>${record.custbody_extend_v2vshipdate}</td>
+            <td>${record.custbody_extend_v2vshipacctnum}</td>
+            <td>TBD ***</td>
+        </tr>
+        <tr>
+            <th style="background-color:white;"></th>
+            <th><b>Ship Method:</b></th>
+            <th><b>Expected Delivery Date:</b></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td></td>
+            <td>${record.custbody_extend_v2vshipmethod}</td>
+            <td>${record.custbody_extend_v2vihd}</td>
+            <td></td>
+        </tr>
+    </table>
+</#if>
+<table><tr><td>Exact Quantity Only - No Overruns</td></tr></table>
+
+<#if record.custbody_bpc_cus_fordecoration == true>
+    <pbr/>
+    <h2 style="font-size:18px;">Decoration</h2>  
+    <#if record.item?has_content>
+        <#assign itemCount = record.custpage_so_item_count!"0">
+        
+        <#if itemCount != "0" && itemCount != "">
+            <table style="width: 100%; text-align:left; font-size:7.5pt;">
+                <thead>
+                <tr>
+                    <th colspan="2">DG#</th>
+                    <th colspan="2" align="center">QTY</th>
+                    <th colspan="6">Item Name</th>
+                    <th colspan="8">Description</th>
+                    <th colspan="3" align="right">Art</th>
+                </tr>
+                </thead>
+                
+                <#assign decoClusterMap = {}>
+                <#list 0..<itemCount?number as i>
+                    <#assign soItem = record["custpage_so_item_${i}"]!"">
+                    <#assign soDesc = record["custpage_so_desc_${i}"]!"">
+                    <#assign soQty = record["custpage_so_qty_${i}"]!"">
+                    <#assign isChargeItem = record["custpage_so_charge_${i}"]!"F">
+                    <#assign itemCluster = record["custpage_so_cluster_${i}"]!"0">
+                    <#assign itemClusterStr = itemCluster?string>
+                    <#assign mainItemRef = record["custpage_so_mainitem_${i}"]!"">
+                    <#assign artworkLink = record["custpage_so_artwork_${i}"]!"">
+                    
+                    <#if soItem != "">
+                        <#if !decoClusterMap[itemClusterStr]??>
+                            <#assign decoClusterMap = decoClusterMap + {itemClusterStr: []}>
+                        </#if>
+                        
+                        <#assign sortOrder = 99>
+                        <#assign chargeType = "">
+                        <#if isChargeItem == "T">
+                            <#assign chargeType = getChargeType(soDesc)>
+                            <#if chargeType == "setup">
+                                <#assign sortOrder = 1>
+                            <#elseif chargeType == "run">
+                                <#assign sortOrder = 2>
+                            <#else>
+                                <#assign sortOrder = 3>
+                            </#if>
+                        <#else>
+                            <#assign sortOrder = 0>
+                        </#if>
+                        
+                        <#assign decoItemData = {
+                            "index": i,
+                            "item": soItem,
+                            "desc": soDesc,
+                            "qty": soQty,
+                            "isCharge": isChargeItem,
+                            "mainItemRef": mainItemRef,
+                            "artworkLink": artworkLink,
+                            "cluster": itemCluster,
+                            "sortOrder": sortOrder,
+                            "chargeType": chargeType
+                        }>
+                        <#assign decoClusterMap = decoClusterMap + {itemClusterStr: decoClusterMap[itemClusterStr] + [decoItemData]}>
+                    </#if>
+                </#list>
+                
+                <#list decoClusterMap?keys?sort as clusterNum>
+                    <#assign clusterDecoItems = decoClusterMap[clusterNum]>
+                    
+                    <#assign sortedDecoItems = []>
+                    <#list 0..3 as sortIdx>
+                        <#list clusterDecoItems as decoItem>
+                            <#if decoItem.sortOrder == sortIdx>
+                                <#assign sortedDecoItems = sortedDecoItems + [decoItem]>
+                            </#if>
+                        </#list>
+                    </#list>
+                    
+                    <#list sortedDecoItems as decoItem>
+                        <tr>
+                            <td colspan="2" line-height="100%" align="center"><#if decoItem.cluster?has_content && decoItem.cluster != 0 && decoItem.cluster?string != "0">${decoItem.cluster}</#if></td>
+                            <td colspan="2" line-height="100%" align="center">${decoItem.qty}</td>
+                            <td colspan="6">
+                                <#if decoItem.mainItemRef != "">
+                                    <#if decoItem.mainItemRef?contains(":")>
+                                        ${decoItem.mainItemRef?substring(0, decoItem.mainItemRef?index_of(":"))?trim}
+                                    <#else>
+                                        ${decoItem.mainItemRef}
+                                    </#if>
+                                <#else>
+                                    <#if decoItem.item?contains(":")>
+                                        ${decoItem.item?substring(0, decoItem.item?index_of(":"))?trim}
+                                    <#else>
+                                        ${decoItem.item}
+                                    </#if>
+                                </#if>
+                            </td>
+                            <td colspan="8">${decoItem.desc}</td>
+                            <td colspan="3" align="right"><#if decoItem.artworkLink != "">${decoItem.artworkLink}</#if></td>
+                        </tr>
+                    </#list>
+                </#list>
+            </table>
+            
+            <table style="width: 100%; text-align:left; font-size:7.5pt;">
+                <#assign processedClusters = []>
+                <#list decoClusterMap?keys?sort as clusterNum>
+                    <#assign clusterDecoItems = decoClusterMap[clusterNum]>
+                    <#assign clusterMainItem = "">
+                    <#assign clusterArtwork = "">
+                    
+                    <#list clusterDecoItems as decoItem>
+                        <#if decoItem.isCharge != "T" && decoItem.mainItemRef != "">
+                            <#assign clusterMainItem = decoItem.mainItemRef>
+                            <#assign clusterArtwork = decoItem.artworkLink>
+                            <#break>
+                        </#if>
+                    </#list>
+                    
+                    <#if clusterMainItem != "" && clusterNum != "0" && !processedClusters?seq_contains(clusterNum?string)>
+                        <#assign processedClusters = processedClusters + [clusterNum?string]>
+                        <tr><td style="font-size:14pt; color: #003366;"><b>Art Spec - ${clusterMainItem}</b></td></tr>
+                        <tr>
+                            <td>Decoration Group# ${clusterNum}</td>   
+                        </tr>
+                        <tr><td> <img src="https://www.hitpromo.net/imageManager/show/6219_RAINBOW_Silkscreen.jpg" style="width:300px; height:300px; align: center;"></img></td></tr>
+                        <tr><td style="font-size:7.5pt;"><b>File must be Scaled to 100% unless "Actual Size" is stated above!</b></td></tr>
+                        <tr><td style="font-size:7.5pt;">Rulers, Dashed Lines, and Color Swatches <b>DO NO PRINT</b></td></tr>
+                        <tr><td style="font-size:7.5pt; color: red;">Attention: sizing and placement may not be exact</td></tr>
+                        <tr><td><br/></td></tr>
+                    </#if>
+                </#list>
+            </table>
+        <#else>
+            <table style="width: 100%; text-align:left; font-size:7.5pt;">
+                <thead>
+                <tr>
+                    <th colspan="2">DG#</th>
+                    <th colspan="2" align="center">QTY</th>
+                    <th colspan="6">Item Name</th>
+                    <th colspan="8">Description</th>
+                    <th colspan="3" align="right">Art</th>
+                </tr>
+                </thead>
+                
+                <#assign poDecoClusterMap = {}>
+                <#list record.item as item>
+                    <#assign itemCluster = item.custcol_extend_clusternum!"0">
+                    <#assign itemClusterStr = itemCluster?string>
+                    <#if !poDecoClusterMap[itemClusterStr]??>
+                        <#assign poDecoClusterMap = poDecoClusterMap + {itemClusterStr: []}>
+                    </#if>
+                    
+                    <#assign sortOrder = 99>
+                    <#assign chargeType = getChargeType(item.description!"")>
+                    <#if chargeType == "setup">
+                        <#assign sortOrder = 1>
+                    <#elseif chargeType == "run">
+                        <#assign sortOrder = 2>
+                    <#elseif item.vendorname?has_content>
+                        <#assign sortOrder = 0>
+                    <#else>
+                        <#assign sortOrder = 3>
+                    </#if>
+                    
+                    <#assign poDecoClusterMap = poDecoClusterMap + {itemClusterStr: poDecoClusterMap[itemClusterStr] + [{
+                        "item": item,
+                        "cluster": itemCluster,
+                        "sortOrder": sortOrder,
+                        "chargeType": chargeType
+                    }]}>
+                </#list>
+                
+                <#list poDecoClusterMap?keys?sort as clusterNum>
+                    <#assign clusterPODecoItems = poDecoClusterMap[clusterNum]>
+                    
+                    <#assign sortedPODecoItems = []>
+                    <#list 0..3 as sortIdx>
+                        <#list clusterPODecoItems as poDecoItem>
+                            <#if poDecoItem.sortOrder == sortIdx>
+                                <#assign sortedPODecoItems = sortedPODecoItems + [poDecoItem]>
+                            </#if>
+                        </#list>
+                    </#list>
+                    
+                    <#assign clusterMainItem = "">
+                    <#list sortedPODecoItems as poDecoItem>
+                        <#if poDecoItem.item.vendorname?has_content>
+                            <#assign clusterMainItem = poDecoItem.item.vendorname>
+                            <#break>
+                        </#if>
+                    </#list>
+                    
+                    <#list sortedPODecoItems as poDecoItem>
+                        <#assign item = poDecoItem.item>
+                        <tr>
+                            <td colspan="2" line-height="100%" align="center"><#if poDecoItem.cluster?has_content && poDecoItem.cluster != 0>${poDecoItem.cluster}</#if></td>
+                            <td colspan="2" line-height="100%" align="center">${item.quantity}</td>
+                            <td colspan="6">
+                                <#if clusterMainItem != "">
+                                    <#if clusterMainItem?contains(":")>
+                                        ${clusterMainItem?substring(0, clusterMainItem?index_of(":"))?trim}
+                                    <#else>
+                                        ${clusterMainItem}
+                                    </#if>
+                                <#elseif item.vendorname?has_content>
+                                    <#if item.vendorname?contains(":")>
+                                        ${item.vendorname?substring(0, item.vendorname?index_of(":"))?trim}
+                                    <#else>
+                                        ${item.vendorname}
+                                    </#if>
+                                <#else>
+                                    <#if item.description?contains("[") && item.description?contains("]")>
+                                        <#assign startPos = item.description?index_of("[")>
+                                        <#assign endPos = item.description?index_of("]")>
+                                        <#if startPos != -1 && endPos != -1 && endPos > startPos>
+                                            ${item.description?substring(startPos+1, endPos)}
+                                        <#else>
+                                            Setup/Imprint Item
+                                        </#if>
+                                    <#else>
+                                        Setup/Imprint Item
+                                    </#if>
+                                </#if>
+                            </td>
+                            <td colspan="8">
+                                <#if item.vendorname?has_content>
+                                    [${item.vendorname}] ${item.description}
+                                <#else>
+                                    ${item.description}
+                                </#if>
+                            </td>
+                            <td colspan="3" align="right"><#if item.custcol_extend_finalart?has_content>${item.custcol_extend_finalart}</#if></td>
+                        </tr>
+                    </#list>
+                </#list>
+            </table>
+            <table style="width: 100%; text-align:left; font-size:7.5pt;">
+                <#assign processedClusters = []>
+                <#list poDecoClusterMap?keys?sort as clusterNum>
+                    <#assign clusterPODecoItems = poDecoClusterMap[clusterNum]>
+                    <#assign clusterMainItem = "">
+                    
+                    <#list clusterPODecoItems as poDecoItem>
+                        <#if poDecoItem.item.vendorname?has_content>
+                            <#assign clusterMainItem = poDecoItem.item.vendorname>
+                            <#break>
+                        </#if>
+                    </#list>
+                    
+                    <#if clusterMainItem != "" && clusterNum != "0" && !processedClusters?seq_contains(clusterNum?string)>
+                        <#assign processedClusters = processedClusters + [clusterNum?string]>
+                        <tr><td style="font-size:14pt; color: #003366;"><b>Art Spec - ${clusterMainItem}</b></td></tr>
+                        <tr>
+                            <td>Decoration Group# ${clusterNum}</td>   
+                        </tr>
+                        <tr><td> <img src="https://www.hitpromo.net/imageManager/show/6219_RAINBOW_Silkscreen.jpg" style="width:300px; height:300px; align: center;"></img></td></tr>
+                        <tr><td style="font-size:7.5pt;"><b>File must be Scaled to 100% unless "Actual Size" is stated above!</b></td></tr>
+                        <tr><td style="font-size:7.5pt;">Rulers, Dashed Lines, and Color Swatches <b>DO NO PRINT</b></td></tr>
+                        <tr><td style="font-size:7.5pt; color: red;">Attention: sizing and placement may not be exact</td></tr>
+                        <tr><td><br/></td></tr>
+                    </#if>
+                </#list>
+            </table>
+        </#if>
+    </#if>
+</#if>
+
+</body>
+</pdf>
